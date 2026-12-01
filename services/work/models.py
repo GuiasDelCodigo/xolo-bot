@@ -167,7 +167,7 @@ class HealthOut(BaseModel):
 
 class RefreshRequest(BaseModel):
     query: str = Field(
-        default="developers or programers in Guadalajara Jalisco, Mexico",
+        default="software developer in Guadalajara, Mexico",
         min_length=2,
         max_length=200,
     )
@@ -175,8 +175,8 @@ class RefreshRequest(BaseModel):
     page: int = Field(default=1, ge=1)
     num_pages: int = Field(default=1, ge=1, le=5)
     date_posted: Literal["all", "today", "3days", "week", "month"] = "all"
-    country: str = Field(default="mex", max_length=10)
-    language: str = Field(default="spanish, english", max_length=100)
+    country: str = Field(default="mx", max_length=10)
+    language: str = Field(default="es", max_length=100)
     location: str = Field(default="Guadalajara, Jalisco, Mexico", max_length=200)
     fields: list[str] = Field(
         default_factory=lambda: [

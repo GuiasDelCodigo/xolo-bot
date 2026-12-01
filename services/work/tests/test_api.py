@@ -437,17 +437,17 @@ def test_get_session_rollbacks_on_error():
 def make_search_request_record():
     return JobSearchRequest(
         request_id=uuid4(),
-        query="developers or programers in Guadalajara Jalisco, Mexico",
+        query="software developer in Guadalajara, Mexico",
         category=ScraperCategoryEnum.DESARROLLO_SOFTWARE,
         page=1,
         num_pages=1,
         date_posted="all",
-        country="mex",
-        language="spanish, english",
+        country="mx",
+        language="es",
         location="Guadalajara, Jalisco, Mexico",
         fields=["employer_name", "job_publisher", "job_title", "job_country"],
         guidelines=[],
-        parameters={"country": "mex"},
+        parameters={"country": "mx"},
         jsearch_request_id="ae3ddca8-c132-46c1-bdd1-55c3d9efc32d",
         jsearch_status="OK",
         cursor=None,
@@ -475,10 +475,10 @@ def test_refresh_uses_default_search_guidelines():
     result = asyncio.run(service.refresh(RefreshRequest()))
 
     call = provider.calls[0]
-    assert call["query"] == "developers or programers in Guadalajara Jalisco, Mexico"
+    assert call["query"] == "software developer in Guadalajara, Mexico"
     assert call["date_posted"] == "all"
-    assert call["country"] == "mex"
-    assert call["language"] == "spanish, english"
+    assert call["country"] == "mx"
+    assert call["language"] == "es"
     assert call["location"] == "Guadalajara, Jalisco, Mexico"
     assert call["fields"] == [
         "employer_name",
@@ -488,7 +488,7 @@ def test_refresh_uses_default_search_guidelines():
     ]
     assert call["guidelines"] == []
     assert requests.created[0].request.query == call["query"]
-    assert requests.created[0].parameters["country"] == "mex"
+    assert requests.created[0].parameters["country"] == "mx"
     assert result.request_id is not None
 
 
@@ -586,7 +586,7 @@ def test_list_search_requests_endpoint():
     assert response.status_code == 200
     body = response.json()
     assert body["total"] == 1
-    assert body["items"][0]["country"] == "mex"
+    assert body["items"][0]["country"] == "mx"
     assert body["items"][0]["jsearch_status"] == "OK"
 
 

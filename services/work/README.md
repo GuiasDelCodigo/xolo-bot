@@ -99,13 +99,13 @@ Documentación interactiva: `http://127.0.0.1:8000/docs`.
 
 ```json
 {
-  "query": "developers or programers in Guadalajara Jalisco, Mexico",
+  "query": "software developer in Guadalajara, Mexico",
   "category": "DESARROLLO_SOFTWARE",
   "page": 1,
   "num_pages": 1,
   "date_posted": "all",
-  "country": "mex",
-  "language": "spanish, english",
+  "country": "mx",
+  "language": "es",
   "location": "Guadalajara, Jalisco, Mexico",
   "fields": ["employer_name", "job_publisher", "job_title", "job_country"],
   "guidelines": []

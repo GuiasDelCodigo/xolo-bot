@@ -35,14 +35,14 @@ class Jobs(commands.Cog):
         body = {
             "query": os.getenv(
                 "JOBS_DEFAULT_QUERY",
-                "developers or programers in Guadalajara Jalisco, Mexico",
+                "software developer in Guadalajara, Mexico",
             ),
             "category": "DESARROLLO_SOFTWARE",
             "page": 1,
             "num_pages": 1,
             "date_posted": "all",
-            "country": "mex",
-            "language": "spanish, english",
+            "country": "mx",
+            "language": "es",
             "location": "Guadalajara, Jalisco, Mexico",
             "fields": [
                 "employer_name",
