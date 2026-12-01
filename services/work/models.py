@@ -103,7 +103,7 @@ class JobSearchRequest(Base):
     parameters: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
     jsearch_request_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
     jsearch_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
-    cursor: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    cursor: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[SearchRequestStatusEnum] = mapped_column(
         SAEnum(
             SearchRequestStatusEnum,
